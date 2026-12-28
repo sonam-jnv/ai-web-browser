@@ -47,11 +47,11 @@ This implementation plan provides a structured, vertical-slice roadmap for build
   - [x] 3.6 Action Review Card UI (**Approve**, **Skip**, **Stop**)
   - [x] 3.7 Trusted Synthetic DOM Event Dispatcher (React/Vue/Angular Value Setter Bypass)
   - [x] 3.8 Service Worker Lifecycle & State Recovery (`chrome.storage.session`)
-- [ ] **Phase 4: Week 4 — Memory, Safety Rails, and Shipping**
+- [x] **Phase 4: Week 4 — Memory, Safety Rails, and Shipping**
   - [x] 4.1 Local Profile Memory (`chrome.storage.local`)
   - [x] 4.2 One-Click Saved Skills Library (Built-in + JSON Import/Export)
   - [x] 4.3 Deterministic Safety Rails (Domain Blocker & Sensitive Field Blocker)
-  - [ ] 4.4 Elevated Risk Confirmation Modal (*Submit*, *Pay*, *Delete*)
+  - [x] 4.4 Elevated Risk Confirmation Modal (*Submit*, *Pay*, *Delete*)
   - [x] 4.5 Chronological Audit Trail Logger
   - [x] 4.6 Packaging, GitHub Release ZIP & Landing Documentation
 - [ ] **Phase 5: Final End-to-End Verification (Definition of Done Matrix)**

@@ -71,3 +71,29 @@ export function isRestrictedFinancialUrl(url) {
 export function isPageRestricted(url) {
   return isRestrictedFinancialUrl(url).restricted;
 }
+
+export const HIGH_RISK_ACTION_REGEX = /submit|pay|buy|delete|transfer|order/i;
+
+/**
+ * Determine whether a proposed agent step is a consequential / irreversible click action
+ * (e.g., Submit, Pay, Buy, Delete, Transfer, Order) requiring elevated confirmation (Task 4.4).
+ * @param {Object|null} step
+ * @returns {{ isHighRisk: boolean, matchedKeyword: string|null, label: string }}
+ */
+export function inspectHighRiskAction(step) {
+  if (!step || String(step.action || "").toLowerCase() !== "click") {
+    return { isHighRisk: false, matchedKeyword: null, label: "" };
+  }
+
+  const label = String(step.targetElement?.label || "").trim();
+  const match = label.match(HIGH_RISK_ACTION_REGEX);
+  if (match) {
+    return {
+      isHighRisk: true,
+      matchedKeyword: match[0],
+      label
+    };
+  }
+
+  return { isHighRisk: false, matchedKeyword: null, label };
+}

@@ -14,7 +14,7 @@ import {
 } from "../../services/element_scanner_client.js";
 import { resolveGeminiModel } from "../../services/gemini_client.js";
 import { getProfileForPrompts } from "../../services/profile_storage.js";
-import { isRestrictedFinancialUrl } from "../../services/safety_guard.js";
+import { isRestrictedFinancialUrl, inspectHighRiskAction } from "../../services/safety_guard.js";
 import { interpolateSkillTemplate } from "../../services/skills_storage.js";
 import {
   approveAgentStep,
@@ -302,6 +302,27 @@ export async function initActionsView(container, options = {}) {
 
       <div id="actionReviewCard" class="card action-review-card" style="display: none;"></div>
 
+      <div id="elevatedConfirmModal" class="elevated-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="elevatedModalTitle" style="display: none;">
+        <div class="elevated-modal-dialog">
+          <div class="elevated-modal-header">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <h3 id="elevatedModalTitle">Elevated Risk Confirmation</h3>
+          </div>
+          <p class="elevated-modal-warning">
+            WARNING: This is a consequential action (Submit/Pay/Delete). Are you completely sure you want to proceed?
+          </p>
+          <div id="elevatedModalTarget" class="elevated-modal-target"></div>
+          <div class="elevated-modal-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="btnElevatedCancel">Cancel</button>
+            <button type="button" class="btn btn-stop btn-sm" id="btnElevatedConfirm">Confirm &amp; Proceed</button>
+          </div>
+        </div>
+      </div>
+
       <div id="actionsFindCard" class="card actions-find-card">
         <div class="actions-find-header">
           <div>
@@ -407,6 +428,10 @@ export async function initActionsView(container, options = {}) {
   const agentGoalInput = container.querySelector("#agentGoalInput");
   const btnStartAgent = container.querySelector("#btnStartAgent");
   const actionReviewCardEl = container.querySelector("#actionReviewCard");
+  const elevatedModalEl = container.querySelector("#elevatedConfirmModal");
+  const elevatedModalTargetEl = container.querySelector("#elevatedModalTarget");
+  const btnElevatedCancel = container.querySelector("#btnElevatedCancel");
+  const btnElevatedConfirm = container.querySelector("#btnElevatedConfirm");
 
   let agentState = null;
   let agentBusyAction = null;
@@ -918,8 +943,61 @@ export async function initActionsView(container, options = {}) {
     }
   }
 
+  function showElevatedConfirmModal(step, riskInfo) {
+    return new Promise((resolve) => {
+      if (!elevatedModalEl || !btnElevatedCancel || !btnElevatedConfirm) {
+        resolve(true);
+        return;
+      }
+
+      if (elevatedModalTargetEl) {
+        const targetLabel = riskInfo?.label || `Element #${step?.element_id}`;
+        elevatedModalTargetEl.textContent = `Target: Click #${step?.element_id} ("${targetLabel}") — matched "${riskInfo?.matchedKeyword || "high-risk"}"`;
+      }
+
+      elevatedModalEl.style.display = "flex";
+      btnElevatedCancel.focus();
+
+      function cleanup(result) {
+        elevatedModalEl.style.display = "none";
+        btnElevatedCancel.removeEventListener("click", onCancel);
+        btnElevatedConfirm.removeEventListener("click", onConfirm);
+        elevatedModalEl.removeEventListener("click", onBackdrop);
+        resolve(result);
+      }
+
+      function onCancel() {
+        cleanup(false);
+      }
+
+      function onConfirm() {
+        cleanup(true);
+      }
+
+      function onBackdrop(e) {
+        if (e.target === elevatedModalEl) {
+          cleanup(false);
+        }
+      }
+
+      btnElevatedCancel.addEventListener("click", onCancel);
+      btnElevatedConfirm.addEventListener("click", onConfirm);
+      elevatedModalEl.addEventListener("click", onBackdrop);
+    });
+  }
+
   async function handleApproveStep() {
     if (!agentState) return;
+
+    const riskInfo = inspectHighRiskAction(agentState.proposedAction);
+    if (riskInfo.isHighRisk) {
+      const confirmed = await showElevatedConfirmModal(agentState.proposedAction, riskInfo);
+      if (!confirmed || isDisposed) {
+        setStatus("High-risk action cancelled. Review, skip, or stop the task.", "info");
+        return;
+      }
+    }
+
     syncActionCard(agentState, "approve");
     setStatus("Executing approved step…", "info");
 

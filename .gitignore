@@ -6,6 +6,8 @@ Thumbs.db
 generate_icons.cjs
 dist/
 *.zip
+*.crx
 *.pem
+sahayak-v1.0.0/
 .chrome-dev-profile/
 services/dev_secrets.js
