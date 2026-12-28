@@ -12,3 +12,8 @@ dist/
 sahayak-v1.0.0/
 .chrome-dev-profile/
 services/dev_secrets.js
+scripts/sync-env.cjs
+architecture.md
+edge-case.md
+problem_statement.md
+implementation-plan.md
