@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.env
+generate_icons.cjs
+dist/
+*.zip
+*.pem
+.chrome-dev-profile/
+services/dev_secrets.js
