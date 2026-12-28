@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sahayak — Free AI Browser Assistant (Chrome MV3)</title>
+  <link rel="icon" type="image/png" href="icon-128.png">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1120;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --brand: #6366f1;
+      --brand-hover: #4f46e5;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1e1b4b 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 20px;
+    }
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .hero {
+      text-align: center;
+      padding: 24px 0 44px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.18);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      color: #c7d2fe;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      max-width: 660px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--brand);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--brand-hover); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 36px 0;
+    }
+    .card {
+      background: rgba(30, 41, 59, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .card h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .install-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-top: 24px;
+    }
+    .install-box h2 {
+      font-size: 20px;
+      margin-bottom: 14px;
+    }
+    ol {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: #cbd5e1;
+      font-size: 14.5px;
+    }
+    code {
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      color: #e0e7ff;
+    }
+    footer {
+      margin-top: 48px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+    footer a { color: #a5b4fc; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="icon-128.png" alt="Sahayak logo">
+        <span>Sahayak</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#install">Install Free</a>
+        <a href="https://github.com/sonam-jnv/ai-web-browser" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="badge">100% Free · Manifest V3 · Bring Your Own API Key</span>
+      <h1>Your Safe, Context-Aware Chrome Side Panel AI</h1>
+      <p>
+        Summarize articles &amp; YouTube videos with clickable timestamps, chat strictly grounded in the active page,
+        analyze screenshots, and automate forms one human-approved step at a time.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="sahayak-v1.0.0.zip" download>
+          Download sahayak-v1.0.0.zip
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/sonam-jnv/ai-web-browser" target="_blank" rel="noopener">
+          View Source on GitHub
+        </a>
+      </div>
+    </section>
+
+    <section id="features" class="grid">
+      <div class="card">
+        <h3>Read &amp; Summarize</h3>
+        <p>Clean Readability extraction, 3-part article summaries, public YouTube timestamp notes, and instant English / Hinglish toggle.</p>
+      </div>
+      <div class="card">
+        <h3>Grounded Chat &amp; Vision</h3>
+        <p>Anti-hallucination page chat, right-click Explain/Translate/Reply menus, and Screenshot &amp; Ask with crop support.</p>
+      </div>
+      <div class="card">
+        <h3>Human-in-the-Loop Agent</h3>
+        <p>Numbered element badges, natural-language element finder, and Approve / Skip / Stop controls before any click or type.</p>
+      </div>
+      <div class="card">
+        <h3>Deterministic Safety Rails</h3>
+        <p>Blocks banking/payment domains, password/OTP fields, adds a Submit/Pay/Delete modal, and logs every step to CSV.</p>
+      </div>
+    </section>
+
+    <section id="install" class="install-box">
+      <h2>Install Free in Google Chrome (No Web Store Fee Required)</h2>
+      <ol>
+        <li>Download and extract <a href="sahayak-v1.0.0.zip" style="color:#a5b4fc;"><code>sahayak-v1.0.0.zip</code></a> to a folder on your computer.</li>
+        <li>Open Google Chrome and go to <code>chrome://extensions</code>.</li>
+        <li>Turn on <strong>Developer mode</strong> (top-right toggle).</li>
+        <li>Click <strong>Load unpacked</strong> and select the extracted folder (containing <code>manifest.json</code>).</li>
+        <li>Click the <strong>Sahayak</strong> icon in your Chrome toolbar, open <strong>Settings</strong>, and paste your free Google Gemini API key (and optional Groq fallback key).</li>
+      </ol>
+    </section>
+
+    <footer>
+      Open-source Chrome Manifest V3 extension · Zero developer backend · All keys, profile data, and audit logs stay in local browser storage.
+    </footer>
+  </div>
+</body>
+</html>

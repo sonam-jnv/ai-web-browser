@@ -6,6 +6,7 @@ Thumbs.db
 generate_icons.cjs
 dist/
 *.zip
+!docs/sahayak-v1.0.0.zip
 *.crx
 *.pem
 sahayak-v1.0.0/
